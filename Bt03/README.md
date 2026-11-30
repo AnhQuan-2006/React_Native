@@ -1,4 +1,4 @@
-# GIỚI THIỆU ỨNG DỤNG PRODUCTAPP
+# GIỚI THIỆU ỨNG DỤNG PRODUCTAPP.
 
 ## 1. Giới thiệu
 ProductApp là ứng dụng bán thiết bị công nghệ được xây dựng bằng React Native. Ứng dụng giới thiệu các sản phẩm công nghệ phổ biến, giúp người dùng dễ dàng xem thông tin, hình ảnh, giá bán và mô tả chi tiết của từng sản phẩm.
