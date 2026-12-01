@@ -38,48 +38,41 @@ ProfileApp là ứng dụng quản lý hồ sơ cá nhân sinh viên được x�
 - **Modal:** Hiển thị hộp thoại xác nhận xóa.
 - **ScrollView:** Hỗ trợ cuộn nội dung.
 
-### 5. Cấu trúc chương trình
-
-```text
-ProfileApp/
-│
-└── App.js
-```
-
 Toàn bộ giao diện và chức năng của ứng dụng được xây dựng trong file `App.js`.
 
-### 6. Một số hình ảnh giao diện ứng dụng
+### 5. Một số hình ảnh giao diện ứng dụng
 
-**6.1. Giao diện nhập thông tin hồ sơ**
+**5.1. Giao diện nhập thông tin hồ sơ**
 
 <img width="372" height="722" alt="image" src="https://github.com/user-attachments/assets/3fbf8540-2084-4ad4-a47c-8ec08d7ac1ab" />
 
 
-**6.2. Kiểm tra dữ liệu trước khi lưu**
+**5.2. Kiểm tra thông tin trước khi lưu**
 
-![Kiểm tra dữ liệu](./images/kiem-tra-du-lieu.png)
+<img width="361" height="523" alt="image" src="https://github.com/user-attachments/assets/2903c465-ed19-4bfe-90bc-af61bccb90da" />
 
-**6.3. Hiển thị hồ sơ sau khi lưu**
 
-![Hồ sơ đã lưu](./images/ho-so-da-luu.png)
+**5.3. Hiển thị hồ sơ sau khi lưu**
 
-**6.4. Cập nhật thông tin hồ sơ**
+<img width="377" height="497" alt="image" src="https://github.com/user-attachments/assets/e5f82bf9-1cb8-416f-8f08-3f2e90ace9bb" />
 
-![Cập nhật hồ sơ](./images/cap-nhat-ho-so.png)
 
-**6.5. Hộp thoại xác nhận xóa hồ sơ**
+**5.4. Cập nhật thông tin hồ sơ**
 
-![Xác nhận xóa](./images/xac-nhan-xoa.png)
+<img width="372" height="504" alt="image" src="https://github.com/user-attachments/assets/168e0b53-2a98-4715-b59b-c11c5598eeb1" />
 
-**6.6. Giao diện sau khi xóa hồ sơ**
 
-![Sau khi xóa hồ sơ](./images/sau-khi-xoa.png)
+**5.5. Hộp thoại xác nhận xóa hồ sơ**
 
-### 7. Đường dẫn ứng dụng Expo Snack
+<img width="377" height="311" alt="image" src="https://github.com/user-attachments/assets/b1558b99-3d8e-475d-9da6-4d6313e92edf" />
 
-- **Expo Snack:** [Dán đường dẫn dự án ProfileApp tại đây]
 
-### 8. Kết luận
+**5.6. Giao diện sau khi xóa hồ sơ**.Sau khi xóa thì giao diện trở lại ban đầu
+
+<img width="381" height="754" alt="image" src="https://github.com/user-attachments/assets/6e14f424-7551-443b-8a69-08b23ff653f8" />
+
+
+### 6. Kết luận
 
 Thông qua bài thực hành, em đã hiểu cách sử dụng các API trong React Native, đặc biệt là thư viện AsyncStorage để lưu trữ và quản lý dữ liệu trên thiết bị.
 
