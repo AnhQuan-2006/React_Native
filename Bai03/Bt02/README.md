@@ -29,11 +29,16 @@ Giao diện được thiết kế đơn giản, dễ sử dụng, gồm ô nhậ
 **Hình 2: Chức năng nhập và hiển thị số ký tự của nội dung đang nhập**
 
 <img width="338" height="228" alt="image" src="https://github.com/user-attachments/assets/11fc3acc-eb90-49aa-929f-8655adc538ac" />
+
+
 **Hình 3: Trước khi bấm nút "Sao chép" **
+
 
 <img width="348" height="447" alt="image" src="https://github.com/user-attachments/assets/1686517c-27b4-4ac9-8f62-f5c9de59d3ca" />
 
-**Sau khi bấm Nút "Dán"**
+
+**Sau khi bấm Nút "Sao chép"**
+
 
 <img width="347" height="448" alt="image" src="https://github.com/user-attachments/assets/05b4df4a-4244-45cf-9865-cd868cac6d5a" />
 
