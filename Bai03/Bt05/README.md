@@ -54,7 +54,8 @@ Toàn bộ giao diện và chức năng của ứng dụng được xây dựng 
 
 **6.3. Trạng thái mất kết nối mạng**
 
-![Trạng thái mất mạng](./images/trang-thai-mat-mang.png)
+<img width="380" height="185" alt="image" src="https://github.com/user-attachments/assets/2ace7d7a-a01f-4935-b86c-26236d9c5f8f" />
+
 
 **6.4. Ứng dụng chuyển sang Background**
 
