@@ -1,4 +1,5 @@
 # BÀI 3: ỨNG DỤNG XÁC NHẬN THAO TÁC
+Link ứng dụng:https://snack.expo.dev/@anhquan2006/allertapp
 
 ## 1. Giới thiệu ứng dụng
 
