@@ -50,6 +50,7 @@ Giao diện được thiết kế đơn giản, dễ sử dụng, gồm ô nhậ
 <img width="361" height="775" alt="image" src="https://github.com/user-attachments/assets/bea5a822-99f9-4937-8d55-892ff50b888a" />
 
 
+**Sau khi nhân snuts xóa thì mọi thứ dẽ trở lại như ban đầu.**
 
 ### 5. Công nghệ sử dụng
 
