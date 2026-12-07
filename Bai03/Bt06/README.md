@@ -61,50 +61,39 @@ OfflineNoteApp
 
 Hiển thị danh sách ghi chú đã tạo, ô tìm kiếm, bộ lọc danh mục và nút thêm ghi chú.
 
-![Màn hình danh sách ghi chú](./images/home.png)
+<img width="320" height="662" alt="image" src="https://github.com/user-attachments/assets/5a890297-a14d-48e9-86e3-994ee9fa2dbe" />
+
 
 ### 6.2. Màn hình thêm ghi chú
 
 Cho phép người dùng nhập tiêu đề, nội dung, chọn danh mục, sao chép, dán và lưu ghi chú.
 
-![Màn hình thêm ghi chú](./images/add-note.png)
+<img width="320" height="483" alt="image" src="https://github.com/user-attachments/assets/5457d41b-6349-4aeb-b7d5-48656a0acedb" />
+
 
 ### 6.3. Màn hình chỉnh sửa ghi chú
 
 Cho phép cập nhật tiêu đề, nội dung và danh mục của ghi chú đã có.
 
-![Màn hình chỉnh sửa](./images/edit-note.png)
+<img width="321" height="484" alt="image" src="https://github.com/user-attachments/assets/22a449f4-5faf-432f-a6a2-405932330345" />
+
 
 ### 6.4. Chức năng tìm kiếm và phân loại
 
 Người dùng có thể tìm kiếm ghi chú theo từ khóa và lọc theo từng danh mục.
 
-![Tìm kiếm và phân loại](./images/search-category.png)
+<img width="321" height="670" alt="image" src="https://github.com/user-attachments/assets/6214ebd0-41c5-4ab5-bb51-6335ba4bd7f3" />
+
 
 ### 6.5. Chức năng xác nhận xóa
 
 Khi người dùng chọn xóa, ứng dụng hiển thị hộp thoại xác nhận trước khi thực hiện.
 
-![Xác nhận xóa](./images/delete-confirm.png)
+<img width="315" height="465" alt="image" src="https://github.com/user-attachments/assets/2e1c9868-0d5f-4d57-a057-3af1ef0851ee" />
 
-### 6.6. Chức năng thao tác vuốt
 
-- Vuốt sang trái để xóa ghi chú.
-- Vuốt sang phải để đánh dấu ghi chú quan trọng.
 
-![Thao tác vuốt](./images/swipe.png)
 
-### 6.7. Chức năng lưu và khôi phục bản nháp
-
-Ứng dụng tự động lưu bản nháp khi chuyển sang Background và khôi phục nội dung khi người dùng quay lại màn hình thêm ghi chú.
-
-![Lưu và khôi phục bản nháp](./images/draft.png)
-
-### 6.8. Chức năng sao chép và dán
-
-Cho phép sao chép nội dung ghi chú và dán nội dung từ Clipboard vào trình soạn thảo.
-
-![Sao chép và dán](./images/clipboard.png)
 
 ## 7. Hướng dẫn chạy ứng dụng
 
@@ -115,12 +104,7 @@ Cho phép sao chép nội dung ghi chú và dán nội dung từ Clipboard vào 
 5. Kiểm tra thao tác vuốt, sao chép, dán và lưu bản nháp.
 6. Đóng và mở lại ứng dụng để kiểm tra dữ liệu đã lưu.
 
-## 8. Liên kết dự án
-
-- **Expo Snack:** [Dán đường dẫn ứng dụng tại đây]
-- **GitHub:** [Dán đường dẫn GitHub bài Bt06 tại đây]
-
-## 9. Kết quả đạt được
+## 8. Kết quả đạt được
 
 Sau khi hoàn thành, ứng dụng OfflineNoteApp đáp ứng các chức năng quản lý ghi chú cơ bản và các yêu cầu về lưu trữ dữ liệu offline, theo dõi trạng thái ứng dụng, thao tác vuốt và sử dụng Clipboard.
 
