@@ -3,19 +3,20 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 const NOTES_KEY = 'notes';
 const BACKUP_KEY = 'notes_backup';
 
+// Đọc danh sách ghi chú
 export async function loadNotes() {
   try {
     const content = await AsyncStorage.getItem(NOTES_KEY);
 
     if (content === null) {
-      await saveNotes([]);
+      await AsyncStorage.setItem(NOTES_KEY, JSON.stringify([]));
       return [];
     }
 
     const data = JSON.parse(content);
 
     if (!Array.isArray(data)) {
-      throw new Error('Dữ liệu không hợp lệ');
+      throw new Error('Dữ liệu ghi chú không hợp lệ');
     }
 
     return data;
@@ -25,9 +26,14 @@ export async function loadNotes() {
   }
 }
 
+// Lưu danh sách ghi chú
 export async function saveNotes(notes) {
   try {
-    await AsyncStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+    await AsyncStorage.setItem(
+      NOTES_KEY,
+      JSON.stringify(notes)
+    );
+
     return true;
   } catch (error) {
     console.log('Lỗi lưu dữ liệu:', error);
@@ -35,9 +41,14 @@ export async function saveNotes(notes) {
   }
 }
 
+// Sao lưu ghi chú
 export async function backupNotes(notes) {
   try {
-    await AsyncStorage.setItem(BACKUP_KEY, JSON.stringify(notes));
+    await AsyncStorage.setItem(
+      BACKUP_KEY,
+      JSON.stringify(notes)
+    );
+
     return true;
   } catch (error) {
     console.log('Lỗi sao lưu:', error);
@@ -45,6 +56,7 @@ export async function backupNotes(notes) {
   }
 }
 
+// Khôi phục ghi chú
 export async function restoreNotes() {
   try {
     const content = await AsyncStorage.getItem(BACKUP_KEY);
