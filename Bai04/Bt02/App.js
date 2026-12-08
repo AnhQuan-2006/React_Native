@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 
 import {
@@ -5,552 +6,559 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  FlatList,
   StyleSheet,
   ScrollView,
+  Modal,
   Alert,
+  Platform
 } from 'react-native';
+
+import NoteList from './components/NoteList';
+import NoteForm from './components/NoteForm';
 
 import {
   loadNotes,
   saveNotes,
   backupNotes,
-  restoreNotes,
+  restoreNotes
 } from './components/Storage';
-
-const categories = ['Học tập', 'Công việc', 'Cá nhân'];
 
 export default function App() {
   const [notes, setNotes] = useState([]);
-  const [title, setTitle] = useState('');
-  const [content, setContent] = useState('');
-  const [category, setCategory] = useState('Học tập');
   const [search, setSearch] = useState('');
-  const [editId, setEditId] = useState(null);
+  const [editingNote, setEditingNote] = useState(null);
+  const [editModalVisible, setEditModalVisible] = useState(false);
 
   useEffect(() => {
     loadData();
   }, []);
 
+  // Đọc dữ liệu khi mở ứng dụng
   const loadData = async () => {
     const data = await loadNotes();
-    setNotes(data);
+    setNotes(Array.isArray(data) ? data : []);
   };
 
+  // Lưu danh sách ghi chú
   const saveData = async (data) => {
-    setNotes(data);
     const result = await saveNotes(data);
 
-    if (!result) {
-      Alert.alert('Lỗi', 'Không thể lưu dữ liệu!');
-    }
-  };
-
-  const clearForm = () => {
-    setTitle('');
-    setContent('');
-    setCategory('Học tập');
-    setEditId(null);
-  };
-
-  const addNote = async () => {
-    if (!title.trim() || !content.trim()) {
-      Alert.alert('Thông báo', 'Vui lòng nhập tiêu đề và nội dung!');
-      return;
+    if (result) {
+      setNotes(data);
+      return true;
     }
 
-    let updated;
+    return false;
+  };
 
-    if (editId !== null) {
-      updated = notes.map(item =>
-        item.id === editId
-          ? {
-              ...item,
-              title: title.trim(),
-              content: content.trim(),
-              category,
-              updatedAt: new Date().toLocaleString('vi-VN'),
-            }
+  // Thêm hoặc cập nhật ghi chú
+  const handleSaveNote = async (note) => {
+    let updatedNotes;
+
+    const exists = notes.some(
+      item => String(item.id) === String(note.id)
+    );
+
+    if (exists) {
+      updatedNotes = notes.map(item =>
+        String(item.id) === String(note.id)
+          ? note
           : item
       );
     } else {
-      const newNote = {
-        id: Date.now().toString(),
-        title: title.trim(),
-        content: content.trim(),
-        category,
-        updatedAt: new Date().toLocaleString('vi-VN'),
-      };
-
-      updated = [newNote, ...notes];
+      updatedNotes = [note, ...notes];
     }
 
-    await saveData(updated);
-    clearForm();
-  };
+    const result = await saveData(updatedNotes);
 
-  const editNote = (note) => {
-    setTitle(note.title);
-    setContent(note.content);
-    setCategory(note.category);
-    setEditId(note.id);
-  };
+    if (result) {
+      setEditingNote(null);
+      setEditModalVisible(false);
 
-  // XÓA GHI CHÚ
-  const deleteNote = async (id) => {
-    const updated = notes.filter(
-      item => String(item.id) !== String(id)
-    );
-
-    setNotes(updated);
-
-    const result = await saveNotes(updated);
-
-    if (!result) {
-      setNotes(notes);
-      Alert.alert('Lỗi', 'Không thể xóa ghi chú!');
-    } else if (editId === id) {
-      clearForm();
+      if (Platform.OS === 'web') {
+        window.alert(
+          exists
+            ? 'Cập nhật ghi chú thành công!'
+            : 'Thêm ghi chú thành công!'
+        );
+      } else {
+        Alert.alert(
+          'Thành công',
+          exists
+            ? 'Cập nhật ghi chú thành công!'
+            : 'Thêm ghi chú thành công!'
+        );
+      }
+    } else {
+      if (Platform.OS === 'web') {
+        window.alert('Không thể lưu ghi chú!');
+      } else {
+        Alert.alert('Lỗi', 'Không thể lưu ghi chú!');
+      }
     }
   };
 
+  // Mở giao diện sửa
+  const handleEdit = (note) => {
+    setEditingNote(note);
+    setEditModalVisible(true);
+  };
+
+  // Đóng giao diện sửa
+  const handleCancelEdit = () => {
+    setEditingNote(null);
+    setEditModalVisible(false);
+  };
+
+  // Xóa ghi chú
+  // Hộp thoại xác nhận đã được xử lý trong NoteList.js
+  const handleDelete = async (id) => {
+    try {
+      const updatedNotes = notes.filter(
+        item => String(item.id) !== String(id)
+      );
+
+      const result = await saveNotes(updatedNotes);
+
+      if (result) {
+        setNotes(updatedNotes);
+
+        if (
+          editingNote &&
+          String(editingNote.id) === String(id)
+        ) {
+          handleCancelEdit();
+        }
+      } else {
+        if (Platform.OS === 'web') {
+          window.alert('Không thể xóa ghi chú!');
+        } else {
+          Alert.alert('Lỗi', 'Không thể xóa ghi chú!');
+        }
+      }
+    } catch (error) {
+      console.log('Lỗi xóa:', error);
+
+      if (Platform.OS === 'web') {
+        window.alert('Đã xảy ra lỗi khi xóa ghi chú!');
+      } else {
+        Alert.alert('Lỗi', 'Đã xảy ra lỗi khi xóa ghi chú!');
+      }
+    }
+  };
+
+  // SAO LƯU DỮ LIỆU
   const handleBackup = async () => {
-    const result = await backupNotes(notes);
+    try {
+      const result = await backupNotes(notes);
 
-    Alert.alert(
-      result ? 'Thành công' : 'Thất bại',
-      result ? 'Đã sao lưu ghi chú!' : 'Không thể sao lưu!'
-    );
-  };
-
-  const handleRestore = async () => {
-    const data = await restoreNotes();
-
-    if (data === null) {
-      Alert.alert('Thông báo', 'Chưa có dữ liệu sao lưu!');
-      return;
+      if (result) {
+        if (Platform.OS === 'web') {
+          window.alert('Sao lưu dữ liệu thành công!');
+        } else {
+          Alert.alert(
+            'Thành công',
+            'Sao lưu dữ liệu thành công!'
+          );
+        }
+      } else {
+        if (Platform.OS === 'web') {
+          window.alert('Sao lưu dữ liệu thất bại!');
+        } else {
+          Alert.alert('Lỗi', 'Sao lưu dữ liệu thất bại!');
+        }
+      }
+    } catch (error) {
+      console.log('Lỗi sao lưu:', error);
     }
-
-    setNotes(data);
-    clearForm();
-    Alert.alert('Thành công', 'Đã khôi phục ghi chú!');
   };
-const filteredNotes = notes.filter(note => {
-    const keyword = search.toLowerCase();
+
+  // KHÔI PHỤC DỮ LIỆU
+  const handleRestore = async () => {
+    try {
+      let confirmed = false;
+
+      if (Platform.OS === 'web') {
+        confirmed = window.confirm(
+          'Bạn có chắc chắn muốn khôi phục dữ liệu đã sao lưu không? Dữ liệu hiện tại sẽ được thay thế.'
+        );
+      } else {
+        confirmed = await new Promise(resolve => {
+          Alert.alert(
+            'Xác nhận khôi phục',
+            'Dữ liệu hiện tại sẽ được thay thế bằng dữ liệu đã sao lưu. Bạn có chắc chắn không?',
+            [
+              {
+                text: 'Hủy',
+                style: 'cancel',
+                onPress: () => resolve(false)
+              },
+              {
+                text: 'Khôi phục',
+                style: 'destructive',
+                onPress: () => resolve(true)
+              }
+            ],
+            {
+              cancelable: true,
+              onDismiss: () => resolve(false)
+            }
+          );
+        });
+      }
+
+      if (!confirmed) {
+        return;
+      }
+
+      const data = await restoreNotes();
+
+      if (data === null) {
+        if (Platform.OS === 'web') {
+          window.alert('Chưa có dữ liệu sao lưu!');
+        } else {
+          Alert.alert(
+            'Thông báo',
+            'Chưa có dữ liệu sao lưu!'
+          );
+        }
+        return;
+      }
+
+      setNotes(data);
+
+      if (Platform.OS === 'web') {
+        window.alert('Khôi phục dữ liệu thành công!');
+      } else {
+        Alert.alert(
+          'Thành công',
+          'Khôi phục dữ liệu thành công!'
+        );
+      }
+    } catch (error) {
+      console.log('Lỗi khôi phục:', error);
+
+      if (Platform.OS === 'web') {
+        window.alert('Khôi phục dữ liệu thất bại!');
+      } else {
+        Alert.alert('Lỗi', 'Khôi phục dữ liệu thất bại!');
+      }
+    }
+  };
+
+  // Tìm kiếm ghi chú
+  const filteredNotes = notes.filter(item => {
+    const keyword = search.toLowerCase().trim();
 
     return (
-      note.title.toLowerCase().includes(keyword) ||
-      note.content.toLowerCase().includes(keyword) ||
-      note.category.toLowerCase().includes(keyword)
+      (item.title || '').toLowerCase().includes(keyword) ||
+      (item.content || '').toLowerCase().includes(keyword) ||
+      (item.category || '').toLowerCase().includes(keyword)
     );
   });
 
-  const renderNote = ({ item }) => (
-    <View style={styles.noteCard}>
-      <View style={styles.noteTop}>
-        <Text style={styles.noteTitle}>{item.title}</Text>
-        <Text style={styles.category}>{item.category}</Text>
-      </View>
-
-      <Text style={styles.noteContent}>{item.content}</Text>
-
-      <Text style={styles.noteDate}>
-        Cập nhật: {item.updatedAt}
-      </Text>
-
-      <View style={styles.noteActions}>
-        <TouchableOpacity
-          style={styles.editButton}
-          onPress={() => editNote(item)}
-        >
-          <Text style={styles.actionText}>Sửa</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.deleteButton}
-          onPress={() => deleteNote(item.id)}
-        >
-          <Text style={styles.actionText}>Xóa</Text>
-        </TouchableOpacity>
-      </View>
-    </View>
-  );
+  // Thống kê theo danh mục
+  const countByCategory = (category) => {
+    return notes.filter(
+      item => item.category === category
+    ).length;
+  };
 
   return (
-    <ScrollView
-      style={styles.container}
-      contentContainerStyle={styles.contentContainer}
-      keyboardShouldPersistTaps="handled"
-    >
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>MY NOTEBOOK</Text>
-        <Text style={styles.headerSubtitle}>
-          Sổ tay cá nhân của bạn
-        </Text>
-      </View>
+    <View style={styles.container}>
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
+      >
 
-      <View style={styles.statsCard}>
-        <Text style={styles.statsNumber}>{notes.length}</Text>
-        <Text style={styles.statsLabel}>Tổng số ghi chú</Text>
+        {/* HEADER */}
+        <View style={styles.header}>
+          <Text style={styles.headerTitle}>
+            MY NOTEBOOK
+          </Text>
 
-        <View style={styles.statsLine}>
-          {categories.map(cat => (
-            <View style={styles.statsItem} key={cat}>
-              <Text style={styles.statsCount}>
-                {notes.filter(n => n.category === cat).length}
+          <Text style={styles.headerSubtitle}>
+            Sổ tay ghi chú cá nhân
+          </Text>
+
+          <Text style={styles.student}>
+            Nguyễn Anh Quân · Sinh viên
+          </Text>
+        </View>
+
+        {/* THỐNG KÊ */}
+        <View style={styles.statistics}>
+          <Text style={styles.statTitle}>
+            THỐNG KÊ GHI CHÚ
+          </Text>
+
+          <View style={styles.statRow}>
+            <View style={styles.statBox}>
+              <Text style={styles.statNumber}>
+                {notes.length}
               </Text>
-              <Text style={styles.statsCategory}>{cat}</Text>
+              <Text style={styles.statLabel}>
+                Tổng ghi chú
+              </Text>
             </View>
-          ))}
-        </View>
-      </View>
 
-      <Text style={styles.sectionTitle}>
-        {editId !== null ? 'CHỈNH SỬA GHI CHÚ' : 'TẠO GHI CHÚ MỚI'}
-      </Text>
-
-      <View style={styles.form}>
-        <Text style={styles.label}>Tiêu đề</Text>
-
-        <TextInput
-          style={styles.input}
-          placeholder="Nhập tiêu đề ghi chú..."
-          value={title}
-          onChangeText={setTitle}
-        />
-
-        <Text style={styles.label}>Nội dung</Text>
-
-        <TextInput
-          style={[styles.input, styles.contentInput]}
-          placeholder="Nhập nội dung ghi chú..."
-          value={content}
-          onChangeText={setContent}
-          multiline
-          textAlignVertical="top"
-        />
-
-        <Text style={styles.label}>Danh mục</Text>
-
-        <View style={styles.categoryRow}>
-          {categories.map(cat => (
-            <TouchableOpacity
-              key={cat}
-              style={[
-styles.categoryButton,
-                category === cat && styles.categorySelected,
-              ]}
-              onPress={() => setCategory(cat)}
-            >
-              <Text
-                style={[
-                  styles.categoryButtonText,
-                  category === cat && styles.categorySelectedText,
-                ]}
-              >
-                {cat}
+            <View style={styles.statBox}>
+              <Text style={styles.statNumber}>
+                {countByCategory('Học tập')}
               </Text>
-            </TouchableOpacity>
-          ))}
+              <Text style={styles.statLabel}>
+                Học tập
+              </Text>
+            </View>
+
+            <View style={styles.statBox}>
+              <Text style={styles.statNumber}>
+                {countByCategory('Công việc')}
+              </Text>
+              <Text style={styles.statLabel}>
+                Công việc
+              </Text>
+            </View>
+
+            <View style={styles.statBox}>
+              <Text style={styles.statNumber}>
+                {countByCategory('Cá nhân')}
+              </Text>
+              <Text style={styles.statLabel}>
+                Cá nhân
+              </Text>
+            </View>
+          </View>
         </View>
 
-        <TouchableOpacity
-          style={styles.mainButton}
-          onPress={addNote}
-        >
-          <Text style={styles.mainButtonText}>
-            {editId !== null ? 'LƯU THAY ĐỔI' : '+ THÊM GHI CHÚ'}
-          </Text>
-        </TouchableOpacity>
+        {/* THÊM GHI CHÚ */}
+        <NoteForm
+          onSave={handleSaveNote}
+          editingNote={null}
+        />
 
-        {editId !== null && (
+        {/* TÌM KIẾM */}
+        <View style={styles.searchContainer}>
+          <Text style={styles.searchTitle}>
+            TÌM KIẾM GHI CHÚ
+          </Text>
+
+          <TextInput
+            style={styles.searchInput}
+            placeholder="Nhập tiêu đề, nội dung hoặc danh mục..."
+            value={search}
+            onChangeText={setSearch}
+          />
+        </View>
+
+        {/* DANH SÁCH */}
+        <NoteList
+          notes={filteredNotes}
+          onEdit={handleEdit}
+          onDelete={handleDelete}
+        />
+
+        {/* SAO LƯU VÀ KHÔI PHỤC */}
+        <View style={styles.storageContainer}>
+          <Text style={styles.storageTitle}>
+            QUẢN LÝ DỮ LIỆU
+          </Text>
+
           <TouchableOpacity
-            style={styles.cancelButton}
-            onPress={clearForm}
+            style={styles.backupButton}
+            onPress={handleBackup}
           >
-            <Text style={styles.cancelText}>Hủy chỉnh sửa</Text>
+            <Text style={styles.storageButtonText}>
+              Sao lưu dữ liệu
+            </Text>
           </TouchableOpacity>
-        )}
-      </View>
 
-      <Text style={styles.sectionTitle}>DANH SÁCH GHI CHÚ</Text>
+          <TouchableOpacity
+            style={styles.restoreButton}
+            onPress={handleRestore}
+          >
+            <Text style={styles.storageButtonText}>
+              Khôi phục dữ liệu
+            </Text>
+          </TouchableOpacity>
+        </View>
 
-      <TextInput
-        style={styles.searchInput}
-        placeholder="Tìm kiếm ghi chú..."
-        value={search}
-        onChangeText={setSearch}
-      />
+      </ScrollView>
 
-      <FlatList
-        data={filteredNotes}
-        renderItem={renderNote}
-        keyExtractor={item => String(item.id)}
-        scrollEnabled={false}
-        ListEmptyComponent={
-          <Text style={styles.emptyText}>
-            Chưa có ghi chú nào.
-          </Text>
-        }
-      />
+      {/* MODAL SỬA GHI CHÚ */}
+      <Modal
+        visible={editModalVisible}
+        transparent={true}
+        animationType="slide"
+        onRequestClose={handleCancelEdit}
+      >
+        <View style={styles.modalBackground}>
+          <View style={styles.modalContent}>
+            <NoteForm
+              onSave={handleSaveNote}
+              editingNote={editingNote}
+              onCancel={handleCancelEdit}
+            />
+          </View>
+        </View>
+      </Modal>
 
-      <Text style={styles.sectionTitle}>QUẢN LÝ DỮ LIỆU</Text>
-
-      <View style={styles.dataButtons}>
-        <TouchableOpacity
-          style={styles.dataButton}
-          onPress={handleBackup}
-        >
-          <Text style={styles.dataButtonText}>Sao lưu dữ liệu</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.dataButton}
-          onPress={handleRestore}
-        >
-          <Text style={styles.dataButtonText}>Khôi phục dữ liệu</Text>
-        </TouchableOpacity>
-      </View>
-
-      <Text style={styles.footer}>
-        MY NOTEBOOK - SỔ TAY CÁ NHÂN
-      </Text>
-    </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#F5F6FA'
   },
-  contentContainer: {
-    padding: 18,
-    paddingTop: 50,
-    paddingBottom: 40,
+
+  scrollContent: {
+    padding: 15,
+    paddingBottom: 30
   },
+
   header: {
-    marginBottom: 22,
+    backgroundColor: '#E58B45',
+    padding: 22,
+    borderRadius: 12,
+    marginBottom: 15,
+    alignItems: 'center'
   },
+
   headerTitle: {
-    fontSize: 27,
+    fontSize: 25,
     fontWeight: 'bold',
-    color: '#171717',
+    color: '#FFFFFF'
   },
+
   headerSubtitle: {
-    color: '#777',
-    fontSize: 14,
-    marginTop: 5,
+    fontSize: 16,
+    color: '#FFFFFF',
+    marginTop: 5
   },
-  statsCard: {
-    backgroundColor: '#FFF',
-    padding: 20,
-    borderRadius: 12,
-    marginBottom: 25,
+
+  student: {
+    fontSize: 13,
+    color: '#FFFFFF',
+    marginTop: 10
+  },
+
+  statistics: {
+    backgroundColor: '#FFFFFF',
+    padding: 13,
+    borderRadius: 10,
+    marginBottom: 15,
     borderWidth: 1,
-    borderColor: '#E5E5E5',
+    borderColor: '#DDDDDD'
   },
-  statsNumber: {
-    fontSize: 32,
+
+  statTitle: {
+    fontSize: 17,
     fontWeight: 'bold',
-    color: '#171717',
+    color: '#333333',
+    marginBottom: 12
   },
-  statsLabel: {
-    color: '#777',
-    marginBottom: 18,
-  },
-  statsLine: {
+
+  statRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     justifyContent: 'space-between',
+    gap: 8
   },
-  statsItem: {
-    alignItems: 'center',
-  },
-statsCount: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#333',
-  },
-  statsCategory: {
-    color: '#777',
-    fontSize: 12,
-    marginTop: 4,
-  },
-  sectionTitle: {
-    fontSize: 15,
-    fontWeight: 'bold',
-    color: '#222',
-    marginBottom: 12,
-    marginTop: 8,
-  },
-  form: {
-    backgroundColor: '#FFF',
-    padding: 16,
-    borderRadius: 12,
-    marginBottom: 25,
-    borderWidth: 1,
-    borderColor: '#E5E5E5',
-  },
-  label: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#333',
-    marginBottom: 7,
-    marginTop: 8,
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: '#DDD',
+
+  statBox: {
+    backgroundColor: '#FFF3E8',
+    padding: 10,
     borderRadius: 8,
+    alignItems: 'center',
+    width: '48%'
+  },
+
+  statNumber: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#E58B45'
+  },
+
+  statLabel: {
+    fontSize: 13,
+    color: '#444444',
+    marginTop: 4
+  },
+
+  searchContainer: {
+    backgroundColor: '#FFFFFF',
     padding: 12,
-    fontSize: 14,
-    backgroundColor: '#FAFAFA',
-  },
-  contentInput: {
-    height: 100,
-  },
-  categoryRow: {
-    flexDirection: 'row',
-    marginVertical: 10,
-  },
-  categoryButton: {
-    flex: 1,
+    borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#CCC',
-    paddingVertical: 10,
+    borderColor: '#DDDDDD',
+    marginBottom: 15
+  },
+
+  searchTitle: {
+    fontSize: 17,
+    fontWeight: 'bold',
+    color: '#333333',
+    marginBottom: 10
+  },
+
+  searchInput: {
+    borderWidth: 1,
+    borderColor: '#CCCCCC',
+    borderRadius: 6,
+    padding: 11,
+    backgroundColor: '#FFFFFF'
+  },
+
+  storageContainer: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#DDDDDD',
+    borderRadius: 10,
+    padding: 13,
+    marginTop: 10
+  },
+
+  storageTitle: {
+    fontSize: 17,
+    fontWeight: 'bold',
+    color: '#333333',
+    marginBottom: 12
+  },
+
+  backupButton: {
+    backgroundColor: '#E58B45',
+    padding: 13,
     borderRadius: 7,
     alignItems: 'center',
-    marginRight: 6,
+    marginBottom: 10
   },
-  categorySelected: {
-    backgroundColor: '#222',
-    borderColor: '#222',
-  },
-  categoryButtonText: {
-    color: '#555',
-    fontSize: 12,
-  },
-  categorySelectedText: {
-    color: '#FFF',
-    fontWeight: 'bold',
-  },
-  mainButton: {
-    backgroundColor: '#222',
-    padding: 15,
-    borderRadius: 8,
-    alignItems: 'center',
-    marginTop: 10,
-  },
-  mainButtonText: {
-    color: '#FFF',
-    fontWeight: 'bold',
-    fontSize: 14,
-  },
-  cancelButton: {
-    alignItems: 'center',
-    padding: 12,
-  },
-  cancelText: {
-    color: '#666',
-  },
-  searchInput: {
-    backgroundColor: '#FFF',
-    borderWidth: 1,
-    borderColor: '#DDD',
-    borderRadius: 8,
+
+  restoreButton: {
+    backgroundColor: '#5B9B75',
     padding: 13,
-    marginBottom: 15,
+    borderRadius: 7,
+    alignItems: 'center'
   },
-  noteCard: {
-    backgroundColor: '#FFF',
-    borderRadius: 10,
-    padding: 15,
-    marginBottom: 12,
-    borderWidth: 1,
-    borderColor: '#E5E5E5',
-  },
-  noteTop: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  noteTitle: {
-    fontSize: 16,
+
+  storageButtonText: {
+    color: '#FFFFFF',
     fontWeight: 'bold',
-    color: '#222',
+    fontSize: 15
+  },
+
+  modalBackground: {
     flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'center',
+    padding: 15
   },
-  category: {
-    fontSize: 11,
-    color: '#555',
-    backgroundColor: '#EEE',
-    padding: 6,
-    borderRadius: 5,
-  },
-  noteContent: {
-    color: '#555',
-    fontSize: 14,
-    lineHeight: 21,
-    marginTop: 10,
-  },
-  noteDate: {
-    color: '#999',
-    fontSize: 11,
-    marginTop: 12,
-  },
-  noteActions: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    marginTop: 12,
-  },
-  editButton: {
-    backgroundColor: '#555',
-    paddingHorizontal: 18,
-    paddingVertical: 8,
-    borderRadius: 6,
-    marginRight: 10,
-  },
-  deleteButton: {
-    backgroundColor: '#222',
-    paddingHorizontal: 18,
-    paddingVertical: 8,
-    borderRadius: 6,
-  },
-  actionText: {
-    color: '#FFF',
-    fontWeight: '600',
-  },
-  emptyText: {
-    textAlign: 'center',
-    color: '#888',
-    padding: 25,
-    backgroundColor: '#FFF',
-    borderRadius: 8,
-    marginBottom: 20,
-  },
-  dataButtons: {
-    flexDirection: 'row',
-justifyContent: 'space-between',
-  },
-  dataButton: {
-    flex: 1,
-    backgroundColor: '#FFF',
-    borderWidth: 1,
-    borderColor: '#BBB',
-    padding: 13,
-    borderRadius: 8,
-    alignItems: 'center',
-    marginRight: 8,
-  },
-  dataButtonText: {
-    color: '#222',
-    fontWeight: '600',
-    fontSize: 12,
-  },
-  footer: {
-    textAlign: 'center',
-    color: '#AAA',
-    fontSize: 11,
-    marginTop: 30,
-  },
+
+  modalContent: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    padding: 15,
+    maxHeight: '90%'
+  }
 });
