@@ -6,37 +6,61 @@ import {
   FlatList,
   TouchableOpacity,
   StyleSheet,
-  Alert
+  Alert,
+  Platform
 } from 'react-native';
 
 export default function NoteList({ notes, onEdit, onDelete }) {
-  const confirmDelete = id => {
-    Alert.alert(
-      'Xóa ghi chú',
-      'Bạn có chắc chắn muốn xóa?',
-      [
-        { text: 'Hủy', style: 'cancel' },
-        {
-          text: 'Xóa',
-          style: 'destructive',
-          onPress: () => onDelete(id)
-        }
-      ]
-    );
+
+  const confirmDelete = (item) => {
+    if (Platform.OS === 'web') {
+      const result = window.confirm(
+        `Bạn có chắc chắn muốn xóa ghi chú "${item.title}" không?`
+      );
+
+      if (result) {
+        onDelete(item.id);
+      }
+    } else {
+      Alert.alert(
+        'Xác nhận xóa',
+        `Bạn có chắc chắn muốn xóa ghi chú "${item.title}" không?`,
+        [
+          {
+            text: 'Hủy',
+            style: 'cancel'
+          },
+          {
+            text: 'Xóa',
+            style: 'destructive',
+            onPress: () => onDelete(item.id)
+          }
+        ],
+        { cancelable: true }
+      );
+    }
   };
 
   const renderItem = ({ item }) => (
     <View style={styles.note}>
       <Text style={styles.title}>{item.title}</Text>
+
       <Text style={styles.content}>{item.content}</Text>
+
       <Text style={styles.category}>
         Danh mục: {item.category}
       </Text>
+
       <Text style={styles.date}>
         Mã: {item.id}
       </Text>
+
       <Text style={styles.date}>
-        Cập nhật: {new Date(item.updatedAt).toLocaleString('vi-VN')}
+        Cập nhật: {
+          item.updatedAt
+            ? new Date(item.updatedAt).toLocaleString('vi-VN')
+            : 'Chưa có thông tin'
+        }
       </Text>
 
       <View style={styles.actions}>
@@ -49,7 +73,7 @@ export default function NoteList({ notes, onEdit, onDelete }) {
 
         <TouchableOpacity
           style={styles.deleteButton}
-          onPress={() => confirmDelete(item.id)}
+          onPress={() => confirmDelete(item)}
         >
           <Text style={styles.buttonText}>Xóa</Text>
         </TouchableOpacity>
@@ -59,14 +83,17 @@ export default function NoteList({ notes, onEdit, onDelete }) {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.heading}>Danh sách ghi chú</Text>
+      <Text style={styles.heading}>DANH SÁCH GHI CHÚ</Text>
 
       <FlatList
         data={notes}
-        keyExtractor={item => item.id}
+        keyExtractor={item => String(item.id)}
         renderItem={renderItem}
+        scrollEnabled={false}
         ListEmptyComponent={
-          <Text style={styles.empty}>Chưa có ghi chú nào.</Text>
+          <Text style={styles.empty}>
+            Chưa có ghi chú nào.
+          </Text>
         }
       />
     </View>
@@ -80,18 +107,21 @@ const styles = StyleSheet.create({
   heading: {
     fontSize: 18,
     fontWeight: 'bold',
-    marginBottom: 10
+    marginBottom: 10,
+    color: '#333333'
   },
   note: {
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#dddddd',
-    borderRadius: 8,
-    padding: 12,
+    borderColor: '#DDDDDD',
+    borderRadius: 10,
+    padding: 13,
     marginBottom: 10
   },
   title: {
     fontSize: 17,
-    fontWeight: 'bold'
+    fontWeight: 'bold',
+    color: '#333333'
   },
   content: {
     fontSize: 14,
@@ -100,7 +130,8 @@ const styles = StyleSheet.create({
   },
   category: {
     fontSize: 13,
-    marginTop: 8
+    marginTop: 8,
+    color: '#555555'
   },
   date: {
     fontSize: 12,
@@ -110,24 +141,25 @@ const styles = StyleSheet.create({
   actions: {
     flexDirection: 'row',
     gap: 8,
-    marginTop: 10
+    marginTop: 12
   },
   editButton: {
-    backgroundColor: '#555555',
-    padding: 8,
-    borderRadius: 5,
+    backgroundColor: '#E58B45',
+    padding: 9,
+    borderRadius: 6,
     minWidth: 65,
     alignItems: 'center'
   },
   deleteButton: {
-    backgroundColor: '#333333',
-    padding: 8,
-    borderRadius: 5,
+    backgroundColor: '#D9534F',
+    padding: 9,
+    borderRadius: 6,
     minWidth: 65,
     alignItems: 'center'
   },
   buttonText: {
-    color: '#ffffff'
+    color: '#FFFFFF',
+    fontWeight: 'bold'
   },
   empty: {
     textAlign: 'center',
