@@ -1,159 +1,170 @@
-# Bt08 – TravellingApp (Ứng dụng khám phá động vật)
+# 🌍 BÀI TẬP 8 – ỨNG DỤNG KHÁM PHÁ ĐỊA ĐIỂM DU LỊCH
 
-## 1. Mục tiêu
+## 1. Link ứng dụng:https://snack.expo.dev/@anhquan2006/travellingapp
 
-Tổ chức ứng dụng có nhiều khu vực chức năng và kết hợp các kiểu điều hướng. Xây dựng ứng dụng React Native với các màn hình chính, màn hình phụ, danh sách dữ liệu, thông tin chi tiết và chức năng yêu thích.
+## 2. Công nghệ sử dụng
 
-Ứng dụng TravellingApp được xây dựng với chủ đề khám phá thế giới động vật, giúp người dùng tìm hiểu hình ảnh, đặc điểm, môi trường sống, thức ăn và những thông tin thú vị về các loài động vật.
-
-## 2. Link ứng dụng Expo
-
-- **Tên ứng dụng:** TravellingApp
-- **Link Expo Snack:https://snack.expo.dev/@anhquan2006/travellingapp
-- **Nền tảng:** React Native – Expo Snack
+- React Native
+- Expo Snack
+- JavaScript
+- React Navigation
+- Stack Navigation
+- Tab Navigation
+- Drawer Navigation
+- FlatList
+- Flexbox
 
 ## 3. Các chức năng chính
 
-- Trang chủ hiển thị banner nổi bật và danh sách động vật.
-- Hiển thị 9 loài động vật.
-- Tìm kiếm động vật theo tên.
-- Phân loại động vật ăn thịt, ăn cỏ và ăn tạp.
-- Xem thông tin chi tiết từng động vật.
-- Thêm hoặc xóa động vật khỏi danh sách yêu thích.
-- Hiển thị thông tin cá nhân.
-- Điều hướng giữa các màn hình bằng Tab Navigation.
-- Sử dụng Drawer Navigation để truy cập Giới thiệu, Cài đặt và Liên hệ.
-- Sử dụng Stack Navigation để mở màn hình chi tiết động vật.
+### 3.1. Trang chủ
 
-## 4. Cấu trúc thư mục
+- Thiết kế banner du lịch nổi bật.
+- Hiển thị danh sách ít nhất 6 địa điểm du lịch.
+- Hiển thị hình ảnh, tên địa điểm, vị trí và đánh giá.
+- Phân loại địa điểm theo danh mục Biển, Núi và Văn hóa.
+- Nhấn vào địa điểm để xem thông tin chi tiết.
+
+### 3.2. Danh sách yêu thích
+
+- Thêm địa điểm vào danh sách yêu thích.
+- Bỏ địa điểm khỏi danh sách yêu thích.
+- Hiển thị các địa điểm đã lưu.
+- Nhấn vào địa điểm để xem chi tiết.
+
+### 3.3. Thông tin cá nhân
+
+- Hiển thị họ và tên sinh viên.
+- Hiển thị lớp học.
+- Hiển thị thông tin ứng dụng.
+
+### 3.4. Điều hướng ứng dụng
+
+**Tab Navigation:**
+
+- Trang chủ.
+- Yêu thích.
+- Cá nhân.
+
+**Drawer Navigation:**
+
+- Giới thiệu.
+- Cài đặt.
+- Liên hệ.
+
+**Stack Navigation:**
+
+- Điều hướng từ danh sách địa điểm đến màn hình chi tiết.
+- Quay lại màn hình trước đó.
+
+## 4. Các Component bắt buộc
+
+| Component       | Chức năng                     |
+| --------------- | ----------------------------- |
+| TravelHeader    | Thanh tiêu đề và nút mở menu  |
+| DestinationCard | Hiển thị thẻ địa điểm du lịch |
+| CategoryList    | Hiển thị danh mục địa điểm    |
+| FavoriteCard    | Hiển thị địa điểm yêu thích   |
+| ProfileInfo     | Hiển thị thông tin cá nhân    |
+
+## 5. Cấu trúc thư mục
 
 ```text
-Bt08/
+TravellingApp/
 │
 ├── App.js
-├── Readme.md
 │
-└── components/
-    ├── TravelHeader.js
-    ├── CategoryList.js
-    ├── DestinationCard.js
-    ├── FavoriteCard.js
-    ├── ProfileInfo.js
-    ├── HomeScreen.js
-    ├── FavoriteScreen.js
-    ├── ProfileScreen.js
-    ├── DetailScreen.js
-    ├── AboutScreen.js
-    ├── SettingsScreen.js
-    └── ContactScreen.js
+├── components/
+│   ├── AboutScreen.js
+│   ├── CategoryList.js
+│   ├── ContactScreen.js
+│   ├── DestinationCard.js
+│   ├── DestinationsCard.js
+│   ├── DetailScreen.js
+│   ├── FavoriteCard.js
+│   ├── FavoriteScreen.js
+│   ├── HomeScreen.js
+│   ├── ProfileInfo.js
+│   ├── ProfileScreen.js
+│   ├── SettingsScreen.js
+│   └── TravelHeader.js
+│
+├── package.json
+│
+└── README.md
 ```
 
+## 6. Hình ảnh minh họa giao diện
 
-## 5. Các màn hình của ứng dụng
+### 6.1. Giao diện trang chủ
 
-### 5.1 Trang chủ
+Hiển thị banner du lịch, danh mục và danh sách các địa điểm nổi bật.
 
-Trang chủ hiển thị banner, thanh tìm kiếm, danh mục động vật và danh sách các loài động vật. Người dùng có thể tìm kiếm, lọc danh mục, thêm yêu thích hoặc mở trang chi tiết.
-
-<img width="403" height="761" alt="image" src="https://github.com/user-attachments/assets/cda2e959-7a8f-41bf-b99c-0e0dacbb908f" />
-
-
-### 5.2 Trang yêu thích
-
-Hiển thị danh sách động vật mà người dùng đã thêm vào yêu thích. Người dùng có thể xem lại hoặc xóa các động vật khỏi danh sách.
+<img width="431" height="422" alt="image" src="https://github.com/user-attachments/assets/6244bf5c-96aa-47b8-b7f5-d59abec32711" />
 
 
-<img width="425" height="603" alt="image" src="https://github.com/user-attachments/assets/51efd5a3-7702-4253-bde5-48a02bce1440" />
+### 6.2. Giao diện danh sách địa điểm du lịch
+
+Hiển thị hình ảnh, tên, vị trí và giá tham khảo của các địa điểm.
+
+<img width="437" height="752" alt="image" src="https://github.com/user-attachments/assets/acb1728c-1bd7-4c18-a933-fc6455ace3dc" />
 
 
-### 5.3 Trang cá nhân
+### 6.3. Giao diện danh mục địa điểm
 
-Hiển thị thông tin cá nhân của sinh viên và giao diện giới thiệu người sử dụng ứng dụng.
+Lọc các địa điểm theo Biển, Núi và Văn hóa.
 
-
-<img width="427" height="635" alt="image" src="https://github.com/user-attachments/assets/409dabc3-aee2-4bdc-842b-e98d2db94146" />
-
-
-### 5.4 Trang chi tiết động vật
-
-Khi nhấn vào một động vật tại trang chủ, ứng dụng sẽ mở màn hình chi tiết. Màn hình cung cấp các thông tin như hình ảnh, giới thiệu, môi trường sống, thức ăn, chiều cao, cân nặng, tuổi thọ, tập tính và những sự thật thú vị.
+<img width="422" height="765" alt="image" src="https://github.com/user-attachments/assets/0178dcdf-b6c5-47d2-9bb9-c0a3a7e2de49" />
 
 
-<img width="425" height="766" alt="image" src="https://github.com/user-attachments/assets/ce453e49-c65b-437e-ba76-28dcc46185db" />
+### 6.4. Giao diện chi tiết địa điểm
+
+Hiển thị hình ảnh, thông tin giới thiệu, đánh giá và giá tham khảo.
+
+<img width="431" height="665" alt="image" src="https://github.com/user-attachments/assets/bb5cbcfb-8b96-491e-a2df-da306757983d" />
 
 
-### 5.5 Trang giới thiệu
+### 6.5. Giao diện danh sách yêu thích
 
-Giới thiệu mục đích, nội dung và các chức năng của ứng dụng TravellingApp.
+Hiển thị các địa điểm đã được người dùng lựa chọn.
 
-<img width="422" height="618" alt="image" src="https://github.com/user-attachments/assets/df3dfb90-beeb-4053-a5ae-489d4afb55e7" />
-
-
-### 5.6 Trang cài đặt
-
-Hiển thị khu vực cài đặt của ứng dụng.
-
-<img width="425" height="447" alt="image" src="https://github.com/user-attachments/assets/b501d2ec-24d0-474c-8707-88ad74d46ab6" />
+<img width="430" height="747" alt="image" src="https://github.com/user-attachments/assets/6caef07b-84ea-479b-8b18-910fbb20d2cc" />
 
 
+### 6.6. Giao diện thông tin cá nhân
 
-### 5.7 Trang liên hệ
+Hiển thị thông tin sinh viên và ứng dụng.
 
-Hiển thị thông tin liên hệ và hỗ trợ người dùng tìm hiểu thông tin về ứng dụng.
-
-<img width="421" height="432" alt="image" src="https://github.com/user-attachments/assets/a6b4c2ff-0518-4797-ac3d-88a290e6413c" />
-
-## 6. Hệ thống điều hướng
-
-### Tab Navigation
-
-Sử dụng Bottom Tab Navigation để chuyển đổi giữa 3 màn hình chính:
-
-- Trang chủ
-- Yêu thích
-- Cá nhân
-
-**Hình ảnh Tab Navigation:**
-
-![Tab Navigation](images/TabNavigation.png)
-
-### Drawer Navigation
-
-Sử dụng Drawer Navigation để truy cập các chức năng:
-
-- Giới thiệu
-- Cài đặt
-- Liên hệ
-
-**Hình ảnh Drawer Navigation:**
-
-![Drawer Navigation](images/DrawerNavigation.png)
-
-### Stack Navigation
-
-Sử dụng Stack Navigation để chuyển từ danh sách động vật sang màn hình chi tiết của từng động vật.
-
-**Hình ảnh Stack Navigation:**
-
-![Stack Navigation](images/StackNavigation.png)
-
-## 7. Kỹ thuật sử dụng
-
-- **Tab Navigation:** Điều hướng giữa Trang chủ, Yêu thích và Cá nhân.
-- **Drawer Navigation:** Điều hướng đến Giới thiệu, Cài đặt và Liên hệ.
-- **Stack Navigation:** Mở màn hình chi tiết động vật.
-- **FlatList:** Hiển thị danh sách động vật và danh sách yêu thích.
-- **Flexbox:** Bố trí, sắp xếp và căn chỉnh các thành phần giao diện.
-- **Component:** Chia ứng dụng thành các thành phần độc lập, dễ quản lý và tái sử dụng.
-- **Props:** Truyền dữ liệu giữa các Component.
-- **useState:** Quản lý trạng thái danh mục, tìm kiếm và danh sách yêu thích.
-
-## 8. Kết quả đạt được
-
-Hoàn thành ứng dụng TravellingApp với nhiều khu vực chức năng và hệ thống điều hướng kết hợp Tab Navigation, Drawer Navigation và Stack Navigation.
-
-Ứng dụng có thể hiển thị danh sách động vật, tìm kiếm, phân loại, xem thông tin chi tiết, quản lý yêu thích và hiển thị thông tin cá nhân.
-
-Thông qua bài tập, em củng cố kiến thức về React Native, xây dựng Component, truyền Props, quản lý State, sử dụng FlatList, Flexbox và triển khai các phương thức điều hướng trong ứng dụng di động.
+<img width="431" height="463" alt="image" src="https://github.com/user-attachments/assets/ad4ed6b2-aa02-4996-a49e-5fe43a47f911" />
 
 
+### 6.7. Giao diện Drawer Navigation
+
+Hiển thị các mục Giới thiệu, Cài đặt và Liên hệ.
+
+<img width="427" height="777" alt="image" src="https://github.com/user-attachments/assets/eeafbef6-3f8d-4642-a391-a81dc06402da" />
+
+
+### 6.8. Giao diện cài đặt
+
+Cho phép bật hoặc tắt thông báo du lịch.
+
+<img width="422" height="673" alt="image" src="https://github.com/user-attachments/assets/7e6602f6-a8e6-4ff8-91f3-0c1e8f285936" />
+
+
+
+## 8. Kết quả thực hiện
+
+Sau khi hoàn thành bài thực hành, ứng dụng đạt được các yêu cầu:
+
+- Xây dựng giao diện trang chủ có banner du lịch.
+- Hiển thị 6 địa điểm du lịch trở lên.
+- Xây dựng màn hình danh sách yêu thích.
+- Xây dựng màn hình thông tin cá nhân.
+- Sử dụng Tab Navigation để chuyển đổi giữa 3 màn hình chính.
+- Sử dụng Drawer Navigation cho các màn hình phụ.
+- Sử dụng Stack Navigation để mở màn hình chi tiết địa điểm.
+- Sử dụng FlatList để hiển thị danh sách.
+- Sử dụng Flexbox để bố trí giao diện.
+
+
+Đồng thời, em đã thực hành sử dụng Stack Navigation, Tab Navigation, Drawer Navigation, FlatList và Flexbox để tổ chức giao diện và điều hướng giữa các màn hình một cách nhất quán.
