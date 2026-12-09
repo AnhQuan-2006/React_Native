@@ -76,7 +76,8 @@ StudentApp/
 
 ### 5.1. Giao diện chính – Danh sách sinh viên
 
-<img width="362" height="795" alt="image" src="https://github.com/user-attachments/assets/3e73c97e-9e48-42db-a1cc-ebcd260ee837" />
+<img width="440" height="787" alt="image" src="https://github.com/user-attachments/assets/a4c41245-1a7b-4294-a862-627c35e1e3c6" />
+
 
 
 ### 5.2. Giao diện thêm sinh viên
